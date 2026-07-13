@@ -1,0 +1,98 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ submission.title }}{% endblock %}
+
+{% block content %}
+<div class="mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'core:home' %}"><i class="fas fa-home"></i> Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'core:submission_list' %}">Soumissions</a></li>
+            <li class="breadcrumb-item active">{{ submission.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2><i class="fas fa-file-alt text-primary"></i> {{ submission.title }}</h2>
+                <a href="{% url 'core:generate_pdf' submission.pk %}" class="btn btn-primary">
+                    <i class="fas fa-file-pdf"></i> Télécharger le rapport PDF
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm status-{{ submission.status|slugify }}">
+                <div class="card-header bg-info text-white">
+                    <i class="fas fa-info-circle"></i> Informations
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Hacker:</strong> <a href="{% url 'core:hacker_detail' submission.hacker.pk %}">{{ submission.hacker.username }}</a></p>
+                            <p class="mb-1"><strong>Vulnérabilité:</strong> <a href="{% url 'core:vulnerability_detail' submission.vulnerability.pk %}">{{ submission.vulnerability.name }}</a></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Statut:</strong> 
+                                <span class="badge bg-{% if submission.status == 'Resolved' %}success{% elif submission.status == 'In Review' %}warning{% elif submission.status == 'Triaged' %}info{% else %}primary{% endif %}">{{ submission.status }}</span>
+                            </p>
+                            <p class="mb-1"><strong>Récompense:</strong> <span class="text-success fw-bold">{{ submission.bounty_amount|default:"0" }}€</span></p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-0"><small class="text-muted">Soumis le: {{ submission.submitted_at|date:"d/m/Y à H:i" }}</small></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-0 text-end"><small class="text-muted">Dernière mise à jour: {{ submission.updated_at|date:"d/m/Y à H:i" }}</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <i class="fas fa-align-left"></i> Description
+                </div>
+                <div class="card-body">
+                    <p class="mb-0">{{ submission.description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <i class="fas fa-list-ol"></i> Étapes pour reproduire
+                </div>
+                <div class="card-body">
+                    <pre class="bg-light p-3 rounded mb-0">{{ submission.steps_to_reproduce }}</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <i class="fas fa-exclamation-triangle"></i> Impact
+                </div>
+                <div class="card-body">
+                    <p class="mb-0">{{ submission.impact }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

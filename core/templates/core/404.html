@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Page non trouvée (404){% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 text-center">
+        <div class="card shadow-lg">
+            <div class="card-body p-5">
+                <h1 class="display-1 text-primary fw-bold">404</h1>
+                <h2 class="mb-4"><i class="fas fa-exclamation-triangle text-warning"></i> Page non trouvée</h2>
+                <p class="lead text-muted mb-4">La page que vous recherchez n'existe pas ou a été déplacée.</p>
+                <a href="{% url 'core:home' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-home"></i> Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Soumissions{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+    <h2><i class="fas fa-file-alt text-primary"></i> Liste des Soumissions</h2>
+    {% if user.is_authenticated %}
+    <a href="{% url 'core:submit_vulnerability' %}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Nouvelle soumission
+    </a>
+    {% endif %}
+</div>
+
+<div class="row">
+    {% for submission in submissions %}
+    <div class="col-12 mb-3">
+        <div class="card shadow-sm status-{{ submission.status|slugify }}">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h5 class="card-title">
+                            <a href="{% url 'core:submission_detail' submission.pk %}" class="text-decoration-none">{{ submission.title }}</a>
+                        </h5>
+                        <p class="card-text">
+                            <strong>Hacker:</strong> <a href="{% url 'core:hacker_detail' submission.hacker.pk %}">{{ submission.hacker.username }}</a> | 
+                            <strong>Vulnérabilité:</strong> <a href="{% url 'core:vulnerability_detail' submission.vulnerability.pk %}">{{ submission.vulnerability.name }}</a>
+                        </p>
+                        <p class="mb-2">
+                            <span class="badge bg-{% if submission.status == 'Resolved' %}success{% elif submission.status == 'In Review' %}warning{% elif submission.status == 'Triaged' %}info{% elif submission.status == 'New' %}primary{% else %}secondary{% endif %}">{{ submission.status }}</span>
+                            <span class="ms-2"><strong>Récompense:</strong> {{ submission.bounty_amount|default:"0" }}€</span>
+                        </p>
+                        <p class="text-muted small mb-0">{{ submission.description|truncatewords:15 }}</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <small class="text-muted">Soumis le: {{ submission.submitted_at|date:"d/m/Y à H:i" }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <i class="fas fa-info-circle"></i> Aucune soumission pour le moment.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

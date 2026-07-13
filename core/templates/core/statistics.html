@@ -1,0 +1,65 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Statistiques{% endblock %}
+
+{% block content %}
+<div class="mt-4">
+    <h2 class="mb-4"><i class="fas fa-chart-bar text-primary"></i> Statistiques de la plateforme</h2>
+    
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white shadow-lg">
+                <div class="card-body text-center p-5">
+                    <h1 class="display-4 fw-bold">{{ total_submissions }}</h1>
+                    <p class="fs-5 mb-0">Soumissions totales</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white shadow-lg">
+                <div class="card-body text-center p-5">
+                    <h1 class="display-4 fw-bold">{{ total_hackers }}</h1>
+                    <p class="fs-5 mb-0">Hackers inscrits</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white shadow-lg">
+                <div class="card-body text-center p-5">
+                    <h1 class="display-4 fw-bold">{{ total_vulnerabilities }}</h1>
+                    <p class="fs-5 mb-0">Types de vulnérabilités</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-secondary text-white">
+            <h4><i class="fas fa-chart-bar"></i> Graphiques</h4>
+        </div>
+        <div class="card-body text-center">
+            <img src="data:image/png;base64,{{ graph }}" alt="Statistiques" class="img-fluid">
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning text-dark">
+            <h4><i class="fas fa-trophy"></i> Top Hackers (par nombre de soumissions)</h4>
+        </div>
+        <div class="card-body">
+            {% if top_hackers %}
+            <div class="list-group">
+                {% for hacker in top_hackers %}
+                <a href="{% url 'core:hacker_detail' hacker.pk %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <span><i class="fas fa-user text-primary"></i> {{ hacker.username }}</span>
+                    <span class="badge bg-primary rounded-pill">{{ hacker.submission_count }} soumissions</span>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-muted mb-0">Aucun hacker pour le moment.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
